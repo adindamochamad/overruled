@@ -1,0 +1,14 @@
+{
+  "name": "overruled",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build:ui": "npm --prefix static/overruled install && npm --prefix static/overruled run build",
+    "lint": "echo \"no lint config\""
+  },
+  "dependencies": {
+    "@forge/api": "latest",
+    "@forge/resolver": "latest"
+  }
+}

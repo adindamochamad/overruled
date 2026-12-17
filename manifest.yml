@@ -1,0 +1,51 @@
+modules:
+  jira:issuePanel:
+    - key: overruled-panel
+      resource: main
+      resolver:
+        function: resolver
+      viewportSize: large
+      title: Overruled
+      icon: resource:main;overruled-icon.svg
+  jira:issueContext:
+    - key: overruled-context
+      resource: main
+      resolver:
+        function: resolver
+      title: Overruled
+      description: Pre-flight — was this work already killed?
+      label: Overruled
+      icon: resource:main;overruled-icon.svg
+      dynamicProperties:
+        function: context-props
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: context-props
+      handler: index.issueContextProps
+resources:
+  - key: main
+    path: static/overruled/build
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - read:graph:issue:jira
+    - read:graph:issue-status:jira
+    - read:graph:issue-comment:jira
+    - read:graph:issue-remote-link:jira
+    - read:graph:project:jira
+    - read:graph:user:atlassian
+    - read:graph:goal:atlassian
+    - read:graph:goal-update:atlassian
+    - read:graph:page:confluence
+  content:
+    styles:
+      - unsafe-inline
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/f4612efa-7235-41dd-9711-29645c4545a1
